@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Education Section</title>
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css"
+    >
+
+    <style>
+        :root {
+            --bg: #dcdcdc;
+            --card-bg: #eeeeee;
+            --dark: #1a1a1a;
+            --mid: #444;
+            --muted: #666;
+            --number-bg: #222;
+            --number-bg-hover: #222;
+            --footer-bg: #444;
+            --footer-text: #f4f4f4;
+
+            color-scheme: light;
+        }
+
+        /* =========================
+           DARK THEME
+        ========================= */
+
+        [data-theme="dark"] {
+            --bg: #14161a;
+            --card-bg: #1f2227;
+            --dark: #f2f2f2;
+            --mid: #cfcfcf;
+            --muted: #a8a8a8;
+            --number-bg: #0d0f12;
+            --number-bg-hover: #0d0f12;
+            --footer-bg: #0d0f12;
+            --footer-text: #d8d8d8;
+
+            color-scheme: dark;
+        }
+
+        /* =========================
+           BODY
+        ========================= */
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            font-family: "Segoe UI", system-ui, sans-serif;
+            transition: background 0.3s ease, color 0.3s ease;
+
+            font-size: 40px;
+        }
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        .navbar-custom {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+
+            padding: 0;
+            background: var(--bg);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+font-size: large;
+            transition: background 0.3s ease;
+        }
+
+        .navbar-custom .navbar-brand {
+            color: var(--dark);
+            font-size: 30px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            text-decoration: none;
+        }
+
+        .navbar-custom .navbar-brand span {
+            color: #555;
+            font-weight: 400;
+        }
+
+        [data-theme="dark"] .navbar-custom .navbar-brand span {
+            color: #999;
+        }
+
+        .navbar-custom .nav-link {
+            position: relative;
+
+            padding: 1.4rem 1rem !important;
+
+            color: var(--mid) !important;
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+
+            transition: color 0.25s;
+        }
+
+        .navbar-custom .nav-link::after {
+            content: "";
+
+            position: absolute;
+            right: 1rem;
+            bottom: 0;
+            left: 1rem;
+
+            height: 2px;
+
+            background: var(--dark);
+
+            transform: scaleX(0);
+            transition: transform 0.25s;
+        }
+
+        .navbar-custom .nav-link:hover,
+        .navbar-custom .nav-link.active {
+            color: var(--dark) !important;
+        }
+
+        .navbar-custom .nav-link:hover::after,
+        .navbar-custom .nav-link.active::after {
+            transform: scaleX(1);
+        }
+
+        .navbar-custom .navbar-toggler {
+            padding: 5px 9px;
+
+            border: 1.5px solid var(--mid);
+            border-radius: 4px;
+        }
+
+        .navbar-custom .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(34,34,34,0.85)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+
+        [data-theme="dark"] .navbar-custom .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(240,240,240,0.85)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+
+        .nav-cta {
+            margin-left: 0.5rem;
+            padding: 0.45rem 1.1rem !important;
+
+            background: var(--dark) !important;
+            color: var(--bg) !important;
+
+            border-radius: 2px;
+            font-size: 0.78rem !important;
+        }
+
+        .nav-cta::after {
+            display: none !important;
+        }
+
+        /* =========================
+           THEME TOGGLE
+        ========================= */
+
+        .theme-toggle {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            width: 38px;
+            height: 38px;
+            margin-left: 0.75rem;
+            padding: 0;
+
+            background: transparent;
+            border: 1.5px solid var(--mid);
+            border-radius: 50%;
+
+            cursor: pointer;
+            flex-shrink: 0;
+
+            transition:
+                background 0.25s,
+                border-color 0.25s,
+                transform 0.2s;
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--dark);
+            transform: rotate(15deg);
+        }
+
+        .theme-toggle svg {
+            width: 18px;
+            height: 18px;
+
+            stroke: var(--dark);
+
+            transition: stroke 0.25s;
+        }
+
+        .theme-toggle .icon-moon {
+            display: none;
+        }
+
+        [data-theme="dark"] .theme-toggle .icon-sun {
+            display: none;
+        }
+
+        [data-theme="dark"] .theme-toggle .icon-moon {
+            display: inline;
+        }
+
+        /* =========================
+           EDUCATION
+        ========================= */
+
+        .education {
+            position: relative;
+
+            padding: 80px 0;
+
+            background: var(--bg);
+
+            transition: background 0.3s ease;
+        }
+
+        .section-eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            margin-bottom: 12px;
+
+            color: #888;
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+        }
+
+        .section-eyebrow::before {
+            content: "";
+
+            display: inline-block;
+
+            width: 28px;
+            height: 2px;
+
+            background: #888;
+
+            flex-shrink: 0;
+        }
+
+        .edu-heading {
+            margin-bottom: 0;
+
+            color: var(--dark);
+
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+        }
+
+        /* =========================
+           TIMELINE
+        ========================= */
+
+        .edu-timeline {
+            position: relative;
+        }
+
+        .edu-timeline::before {
+            content: "";
+
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 36px;
+
+            width: 2px;
+
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        [data-theme="dark"] .edu-timeline::before {
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        /* =========================
+           EDUCATION CARD
+        ========================= */
+
+        .edu-card {
+            position: relative;
+
+            display: flex;
+            align-items: stretch;
+
+            min-height: 110px;
+            margin-bottom: 20px;
+            margin-left: 72px;
+
+            overflow: hidden;
+
+            background: var(--card-bg);
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+
+            transform-style: preserve-3d;
+
+            transition:
+                transform 0.35s ease,
+                box-shadow 0.35s ease,
+                background 0.3s ease;
+        }
+
+        .edu-card:hover {
+            transform: translateX(8px) rotateY(-2deg);
+            box-shadow: -10px 10px 28px rgba(0, 0, 0, 0.13);
+        }
+
+        /* Timeline dot */
+
+        .edu-card::before {
+            content: "";
+
+            position: absolute;
+            top: 50%;
+            left: -44px;
+
+            width: 14px;
+            height: 14px;
+
+            background: var(--dark);
+            border: 3px solid var(--bg);
+            border-radius: 50%;
+
+            box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.2);
+
+            transform: translateY(-50%);
+
+            z-index: 1;
+        }
+
+        /* =========================
+           CARD CONTENT
+        ========================= */
+
+        .edu-content {
+            min-width: 0;
+            flex: 1;
+
+            padding: 22px 28px;
+        }
+
+        .edu-content h3 {
+            margin: 0 0 5px;
+
+            color: var(--dark);
+
+            font-size: clamp(1rem, 2.5vw, 1.35rem);
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .edu-date {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+
+            margin-bottom: 8px;
+
+            color: #888;
+
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .edu-date svg {
+            width: 13px;
+            height: 13px;
+
+            opacity: 0.6;
+        }
+
+        .edu-content p {
+            margin: 0;
+
+            color: var(--muted);
+
+            font-size: 0.875rem;
+            line-height: 1.6;
+        }
+
+        /* =========================
+           CARD NUMBER
+        ========================= */
+
+        .edu-number {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            width: 120px;
+
+            flex-shrink: 0;
+
+            background: var(--number-bg);
+            color: #fff;
+
+            font-size: 2.2rem;
+            font-weight: 800;
+            letter-spacing: -0.04em;
+
+            clip-path: polygon(
+                22% 0%,
+                100% 0%,
+                100% 100%,
+                0% 100%
+            );
+
+            font-variant-numeric: tabular-nums;
+
+            transition: background 0.3s;
+        }
+
+        .edu-card:hover .edu-number {
+            background: var(--number-bg-hover);
+        }
+
+        /* =========================
+           REVEAL ANIMATION
+        ========================= */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(36px);
+
+            transition:
+                opacity 0.75s ease,
+                transform 0.75s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-d1 {
+            transition-delay: 0.1s;
+        }
+
+        .reveal-d2 {
+            transition-delay: 0.2s;
+        }
+
+        .reveal-d3 {
+            transition-delay: 0.3s;
+        }
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+            padding: 20px 0;
+
+            background-color: var(--footer-bg);
+            color: var(--footer-text);
+
+            border-top: 1px solid rgba(3, 3, 3, 0.08);
+
+            font-size: 0.9rem;
+            text-align: center;
+
+            transition:
+                background 0.3s ease,
+                color 0.3s ease;
+        }
+
+        /* =========================
+           TABLET / MOBILE
+        ========================= */
+
+        @media (max-width: 991px) {
+            .navbar-custom .nav-link {
+                padding: 0.7rem 0 !important;
+
+                border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+            }
+
+            .navbar-custom .nav-link::after {
+                display: none;
+            }
+
+            .nav-cta {
+                display: inline-block;
+
+                margin-top: 8px;
+                margin-left: 0 !important;
+            }
+
+            .theme-toggle {
+                margin-top: 8px;
+                margin-left: 0;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .education {
+                padding: 56px 0;
+            }
+
+            .edu-timeline::before {
+                left: 20px;
+            }
+
+            .edu-card {
+                flex-direction: column-reverse;
+
+                margin-left: 44px;
+
+                border-radius: 8px;
+            }
+
+            .edu-card::before {
+                left: -26px;
+            }
+
+            .edu-number {
+                width: 100%;
+                height: 52px;
+
+                font-size: 1.6rem;
+
+                clip-path: none;
+            }
+
+            .edu-content {
+                padding: 18px 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .edu-timeline::before {
+                display: none;
+            }
+
+            .edu-card {
+                margin-left: 0;
+            }
+
+            .edu-card::before {
+                display: none;
+            }
+        }
+        p{
+
+            font-size:100px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- =========================
+         NAVBAR
+    ========================= -->
+
+    <nav class="navbar navbar-custom navbar-expand-lg">
+        <div class="container">
+
+            <a class="navbar-brand" href="#">
+                Ari<span>shshahid</span>
+            </a>
+
+            <button
+                class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navMenu"
+                aria-controls="navMenu"
+                aria-expanded="false"
+                aria-label="Toggle navigation"
+            >
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navMenu">
+
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="about.html">About</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="projects.html">Projects</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <button
+                            class="theme-toggle"
+                            id="themeToggle"
+                            type="button"
+                            aria-label="Toggle dark and light theme"
+                        >
+                            <!-- Sun -->
+                            <svg
+                                class="icon-sun"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+                                <circle cx="12" cy="12" r="4" />
+                                <line x1="12" y1="2" x2="12" y2="4" />
+                                <line x1="12" y1="20" x2="12" y2="22" />
+                                <line x1="4.93" y1="4.93" x2="6.34" y2="6.34" />
+                                <line x1="17.66" y1="17.66" x2="19.07" y2="19.07" />
+                                <line x1="2" y1="12" x2="4" y2="12" />
+                                <line x1="20" y1="12" x2="22" y2="12" />
+                                <line x1="4.93" y1="19.07" x2="6.34" y2="17.66" />
+                                <line x1="17.66" y1="6.34" x2="19.07" y2="4.93" />
+                            </svg>
+
+                            <!-- Moon -->
+                            <svg
+                                class="icon-moon"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+                                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                            </svg>
+                        </button>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- =========================
+         EDUCATION SECTION
+    ========================= -->
+
+    <section id="education" class="education">
+
+        <div class="container">
+
+            <!-- Heading -->
+
+            <div class="mb-5 reveal">
+
+                <span class="section-eyebrow">
+                    Education
+                </span>
+
+                <h2 class="edu-heading">
+                    My Academic Journey
+                </h2>
+
+            </div>
+
+
+            <!-- Timeline -->
+
+            <div class="edu-timeline">
+
+                <!-- Education 01 -->
+
+                <div class="edu-card reveal reveal-d1">
+
+                    <div class="edu-content">
+
+                        <h3>
+                            Kutyana Memon Academy
+                        </h3>
+
+                        <div class="edu-date">
+                            2020 – 2022
+                        </div>
+
+                        <p>
+                            Completed primary and middle school education
+                            with a solid academic foundation.
+                        </p>
+
+                    </div>
+
+                    <div class="edu-number">
+                        01
+                    </div>
+
+                </div>
+
+
+                <!-- Education 02 -->
+
+                <div class="edu-card reveal reveal-d2">
+
+                    <div class="edu-content">
+
+                        <h3>
+                            Morning Glory Academy
+                        </h3>
+
+                        <div class="edu-date">
+                            Sep 2023 – Present
+                        </div>
+
+                        <p>
+                            Currently enrolled in Class 9 with consistent
+                            academic growth — improved from 60.67% in Class 6
+                            to 78.69% in Class 7, reaching 80.78% in Class 8.
+                        </p>
+
+                    </div>
+
+                    <div class="edu-number">
+                        02
+                    </div>
+
+                </div>
+
+
+                <!-- Education 03 -->
+
+                <div class="edu-card reveal reveal-d3">
+
+                    <div class="edu-content">
+
+                        <h3>
+                            Aptech Learning — Scheme 33
+                        </h3>
+
+                        <div class="edu-date">
+
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                            >
+                                <rect
+                                    x="3"
+                                    y="4"
+                                    width="18"
+                                    height="18"
+                                    rx="2"
+                                />
+
+                                <line
+                                    x1="16"
+                                    y1="2"
+                                    x2="16"
+                                    y2="6"
+                                />
+
+                                <line
+                                    x1="8"
+                                    y1="2"
+                                    x2="8"
+                                    y2="6"
+                                />
+
+                                <line
+                                    x1="3"
+                                    y1="10"
+                                    x2="21"
+                                    y2="10"
+                                />
+                            </svg>
+
+                            Jan 2025 – Present
+
+                        </div>
+
+                        <p>
+                            Full Stack Web Development program
+                            (HDSE / ADSE / ACCP track). Gaining practical
+                            experience in HTML, CSS, JavaScript, Bootstrap,
+                            ASP.NET, SQL Server, and API integration —
+                            building responsive, user-friendly web applications.
+                        </p>
+
+                    </div>
+
+                    <div class="edu-number">
+                        03
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         FOOTER
+    ========================= -->
+
+    <footer>
+        &copy; 2026
+        <strong>made by Arisha Shahid</strong>
+        &mdash;
+        All rights reserved.
+    </footer>
+
+
+    <!-- Bootstrap JS -->
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+
+
+    <script>
+        /* =========================
+           THEME TOGGLE
+        ========================= */
+
+        const root = document.documentElement;
+        const toggleBtn = document.getElementById("themeToggle");
+
+        function applyTheme(theme) {
+            if (theme === "dark") {
+                root.setAttribute("data-theme", "dark");
+            } else {
+                root.removeAttribute("data-theme");
+            }
+        }
+
+        // Use visitor's system preference on first load
+        const prefersDark = window.matchMedia(
+            "(prefers-color-scheme: dark)"
+        ).matches;
+
+        applyTheme(prefersDark ? "dark" : "light");
+
+
+        // Toggle theme
+        toggleBtn.addEventListener("click", () => {
+
+            const isDark =
+                root.getAttribute("data-theme") === "dark";
+
+            applyTheme(isDark ? "light" : "dark");
+
+        });
+
+
+        /* =========================
+           REVEAL ON SCROLL
+        ========================= */
+
+        const observer = new IntersectionObserver(
+            (entries) => {
+
+                entries.forEach((entry) => {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add("visible");
+
+                        observer.unobserve(entry.target);
+                    }
+
+                });
+
+            },
+            {
+                threshold: 0.1
+            }
+        );
+
+
+        document
+            .querySelectorAll(".reveal")
+            .forEach((element) => observer.observe(element));
+    </script>
+
+</body>
+
+</html>

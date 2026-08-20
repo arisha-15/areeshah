@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects Section</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css">
+    <style>
+        /* ===== THEME VARIABLES ===== */
+        :root {
+            --bg: #DCDCDC;
+            --dark: #1a1a1a;
+            --mid: #444;
+            --muted: #666;
+            --teal: #004d40;
+            --teal-hover: #00695c;
+
+            --card-bg: #ffffff;
+            --card-shadow: rgba(0,0,0,.08);
+            --card-shadow-hover: rgba(0,77,64,.16);
+            --border-soft: rgba(0,0,0,0.07);
+            --border-softer: rgba(0,0,0,0.08);
+            --tag-bg: rgba(0,0,0,0.62);
+            --stack-bg: #f0f0f0;
+            --stack-color: #555;
+            --placeholder-bg1: #c8c8c8;
+            --placeholder-bg2: #b0b0b0;
+            --placeholder-color: #777;
+            --img-wrap-bg: #e0e0e0;
+            --eyebrow-color: #555;
+            --footer-color: #f0f0f0;
+            --toggle-bg: #ffffff;
+            --toggle-color: var(--dark);
+            --toggle-border: rgba(0,0,0,0.15);
+        }
+
+        [data-theme="dark"] {
+            --bg: #14161a;
+            --dark: #f2f2f2;
+            --mid: #cfcfcf;
+            --muted: #a3a3a3;
+            --teal: #26a69a;
+            --teal-hover: #2bbbad;
+
+            --card-bg: #1f2227;
+            --card-shadow: rgba(0,0,0,.45);
+            --card-shadow-hover: rgba(38,166,154,.25);
+            --border-soft: rgba(255,255,255,0.08);
+            --border-softer: rgba(255,255,255,0.1);
+            --tag-bg: rgba(0,0,0,0.72);
+            --stack-bg: #2a2d33;
+            --stack-color: #d5d5d5;
+            --placeholder-bg1: #2c2f35;
+            --placeholder-bg2: #22242a;
+            --placeholder-color: #9a9a9a;
+            --img-wrap-bg: #24262c;
+            --eyebrow-color: #b7b7b7;
+            --footer-color: #e8e8e8;
+            --toggle-bg: #1f2227;
+            --toggle-color: #f2f2f2;
+            --toggle-border: rgba(255,255,255,0.15);
+        }
+
+        * { box-sizing: border-box; }
+        body {
+            background: var(--bg);
+            margin: 0;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            transition: background .3s ease, color .3s ease;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar-custom {
+            background: var(--bg);
+            border-bottom: 1px solid var(--border-softer);
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            transition: background .3s ease, border-color .3s ease;
+        }
+
+        .navbar-custom .navbar-brand {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--dark);
+            letter-spacing: -.02em;
+            text-decoration: none;
+        }
+
+        .navbar-custom .navbar-brand span { color: var(--muted); font-weight: 400; }
+
+        .navbar-custom .nav-link {
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: var(--mid) !important;
+            padding: 1.4rem 1rem !important;
+            position: relative;
+            transition: color .25s;
+        }
+
+        .navbar-custom .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 1rem; right: 1rem;
+            height: 2px;
+            background: var(--dark);
+            transform: scaleX(0);
+            transition: transform .25s;
+        }
+
+        .navbar-custom .nav-link:hover,
+        .navbar-custom .nav-link.active { color: var(--dark) !important; }
+
+        .navbar-custom .nav-link:hover::after,
+        .navbar-custom .nav-link.active::after { transform: scaleX(1); }
+
+        .navbar-custom .navbar-toggler {
+            border: 1.5px solid var(--mid);
+            border-radius: 4px;
+            padding: 5px 9px;
+        }
+
+        .navbar-custom .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(34,34,34,0.85)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+
+        [data-theme="dark"] .navbar-custom .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(240,240,240,0.85)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+
+        .nav-cta {
+            background: var(--dark) !important;
+            color: var(--bg) !important;
+            padding: .45rem 1.1rem !important;
+            border-radius: 2px;
+            margin-left: .5rem;
+            font-size: .78rem !important;
+            transition: background .25s !important;
+        }
+
+        .nav-cta::after { display: none !important; }
+
+        /* ===== THEME TOGGLE BUTTON ===== */
+        .theme-toggle {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1.5px solid var(--toggle-border);
+            background: var(--toggle-bg);
+            color: var(--toggle-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            margin-left: 12px;
+            flex-shrink: 0;
+            transition: transform .3s ease, background .3s ease, border-color .3s ease;
+        }
+
+        .theme-toggle:hover { transform: scale(1.08) rotate(12deg); }
+
+        .theme-toggle svg { width: 18px; height: 18px; }
+
+        .theme-toggle .icon-sun { display: none; }
+        .theme-toggle .icon-moon { display: block; }
+        [data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+        [data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+
+        @media (max-width: 991px) {
+            .navbar-custom .nav-link { padding: .7rem 0 !important; border-bottom: 1px solid var(--border-soft); }
+            .navbar-custom .nav-link::after { display: none; }
+            .nav-cta { margin-left: 0 !important; display: inline-block; margin-top: 8px; }
+            .theme-toggle { margin: 10px 0 0; }
+        }
+
+        /* ===== PROJECTS SECTION ===== */
+        .projects {
+            background: var(--bg);
+            padding: 80px 0;
+            position: relative;
+            z-index: 1;
+            transition: background .3s ease;
+        }
+
+        .section-eyebrow {
+            font-size: 11px;
+            letter-spacing: .18em;
+            color: var(--eyebrow-color);
+            font-weight: 700;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .section-eyebrow::before {
+            content: '';
+            display: inline-block;
+            width: 28px;
+            height: 2px;
+            background: var(--eyebrow-color);
+            flex-shrink: 0;
+        }
+
+        .projects-heading {
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 800;
+            color: var(--dark);
+            letter-spacing: -.03em;
+            line-height: 1.1;
+            margin: 0;
+        }
+
+        /* ===== PROJECT CARD ===== */
+        .project-card {
+            background: var(--card-bg);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 4px 18px var(--card-shadow);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            transform-style: preserve-3d;
+            transition: transform .45s cubic-bezier(.23,1,.32,1), box-shadow .45s, background .3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        /* Gloss overlay */
+        .project-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 14px;
+            background: linear-gradient(135deg, rgba(255,255,255,.28) 0%, transparent 55%);
+            z-index: 2;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity .4s;
+        }
+
+        [data-theme="dark"] .project-card::before {
+            background: linear-gradient(135deg, rgba(255,255,255,.08) 0%, transparent 55%);
+        }
+
+        .project-card:hover {
+            transform: translateY(-14px) rotateY(6deg) rotateX(4deg);
+            box-shadow: -16px 28px 48px var(--card-shadow-hover);
+        }
+
+        .project-card:hover::before { opacity: 1; }
+
+        /* Image */
+        .project-img-wrap {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+            flex-shrink: 0;
+            background: var(--img-wrap-bg);
+            position: relative;
+        }
+
+        .project-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .45s ease;
+            display: block;
+        }
+
+        .project-card:hover .project-img-wrap img {
+            transform: scale(1.07);
+        }
+
+        /* Fallback placeholder when image missing */
+        .project-img-wrap .img-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--placeholder-bg1), var(--placeholder-bg2));
+            color: var(--placeholder-color);
+            font-size: .8rem;
+            font-weight: 600;
+            gap: 8px;
+            letter-spacing: .04em;
+        }
+
+        .project-img-wrap .img-placeholder svg {
+            width: 36px; height: 36px;
+            opacity: .5;
+        }
+
+        /* Tag badge top-left */
+        .project-tag {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: var(--tag-bg);
+            color: #fff;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 20px;
+            z-index: 3;
+            backdrop-filter: blur(4px);
+        }
+
+        /* Content */
+        .project-content {
+            padding: 20px 22px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-content h5 {
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--dark);
+            margin: 0 0 6px;
+            line-height: 1.3;
+            transition: transform .35s;
+        }
+
+        .project-card:hover h5 { transform: translateZ(16px); }
+
+        .project-content p {
+            color: var(--muted);
+            font-size: .875rem;
+            margin: 0;
+            flex: 1;
+            line-height: 1.5;
+        }
+
+        /* Footer */
+        .project-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border-soft);
+        }
+
+        .project-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .project-stack span {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--stack-color);
+            background: var(--stack-bg);
+            padding: 3px 10px;
+            border-radius: 20px;
+            letter-spacing: .04em;
+        }
+
+        .project-btn {
+            width: 36px;
+            height: 36px;
+            min-width: 36px;
+            background: var(--teal);
+            color: #fff;
+            border-radius: 50%;
+            text-decoration: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1rem;
+            font-weight: 700;
+            transition: background .3s, transform .55s cubic-bezier(.23,1,.32,1);
+        }
+
+        .project-card:hover .project-btn {
+            background: #888;
+            transform: rotate(360deg) scale(1.15);
+        }
+
+        /* ===== REVEAL ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(36px);
+            transition: opacity .75s ease, transform .75s ease;
+        }
+
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        .reveal-d1 { transition-delay: .1s; }
+        .reveal-d2 { transition-delay: .2s; }
+        .reveal-d3 { transition-delay: .3s; }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background-color: var(--mid);
+            padding: 20px 0;
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--footer-color);
+            transition: background-color .3s ease, color .3s ease;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 767px) {
+            .projects { padding: 56px 0; }
+            .project-img-wrap { height: 180px; }
+        }
+
+        @media (max-width: 480px) {
+            .project-card:hover {
+                transform: translateY(-8px);
+            }
+            .project-img-wrap { height: 160px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar navbar-custom navbar-expand-lg">
+    <div class="container">
+        <a class="navbar-brand" href="#">Ari.<span>shahid</span></a>
+        <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse" data-bs-target="#navMenu"
+            aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+                <li class="nav-item"><a class="nav-link" href="index.html">home</a></li>
+                <li class="nav-item"><a class="nav-link" href="education.html">Education</a></li>
+                <li class="nav-item"><a class="nav-link active" href="projects.html">Projects</a></li>
+                <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                <li class="nav-item">
+                    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle light/dark theme" title="Toggle theme">
+                        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="4"/>
+                            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+                        </svg>
+                        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+                        </svg>
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- ===== PROJECTS SECTION ===== -->
+<section id="projects" class="projects">
+    <div class="container">
+
+        <!-- Heading -->
+        <div class="mb-5 reveal">
+            <span class="section-eyebrow" style="font-size:24px;">Practice Projects</span>
+            <h2 class="projects-heading">My Work</h2>
+        </div>
+
+        <!-- Cards grid -->
+        <div class="row g-4">
+
+            <!-- Card 7: elfoinnovation -->
+            <div class="col-lg-4 col-md-6 col-12 d-flex reveal reveal-d1">
+                <div class="project-card w-100" id="card7">
+                    <div class="project-img-wrap">
+                        <img src="/images/elfo.png"
+                             alt="elfoinnovation"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="img-placeholder" style="display:none;">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M12 6v2m0 8v2M9 9h1a2 2 0 010 4h-1m4 0h1a2 2 0 000-4h-1"/>
+                            </svg>
+                            elfoinnovation
+                        </div>
+                        <span class="project-tag">Agency</span>
+                    </div>
+                    <div class="project-content">
+                        <h5>elfoinnovation</h5>
+                        <p>Digital marketing agency website.</p>
+                        <div class="project-footer">
+                            <div class="project-stack">
+                                <span>React</span>
+                            </div>
+                            <a href="https://elfoinnovation.lovable.app/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQPOTM2NjE5NzQzMzkyNDU5AAGnX_u_InPeIswFsLkMzuFNCIqQNNfWj0nQgsimv2vSjP87rn__7giJMPSx4iI_aem_YWdncwBw3zPIwte9XdxKJSvjUvNE&brid=YWdncwFFOgMypmyoIFEHrh5vO4mc" class="project-btn" target="_blank" rel="noopener" aria-label="View elfoinnovation project">→</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 1: First Portfolio -->
+            <div class="col-lg-4 col-md-6 col-12 d-flex reveal reveal-d1">
+                <div class="project-card w-100" id="card1">
+                    <div class="project-img-wrap">
+                        <img src="images/1 portfolio.png"
+                             alt="First Portfolio"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="img-placeholder" style="display:none;">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M12 6v2m0 8v2M9 9h1a2 2 0 010 4h-1m4 0h1a2 2 0 000-4h-1"/>
+                            </svg>
+                            Portfolio
+                        </div>
+                        <span class="project-tag">Portfolio</span>
+                    </div>
+                    <div class="project-content">
+                        <h5>First Portfolio</h5>
+                        <p>This project reflects my journey in web development and the skills I've learned in HTML, CSS, Bootstrap, and JavaScript.</p>
+                        <div class="project-footer">
+                            <div class="project-stack">
+                                <span>HTML</span>
+                                <span>CSS</span>
+                                <span>JS</span>
+                            </div>
+                            <a href="https://arishaportfolio.netlify.app/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQPOTM2NjE5NzQzMzkyNDU5AAGnX_u_InPeIswFsLkMzuFNCIqQNNfWj0nQgsimv2vSjP87rn__7giJMPSx4iI_aem_YWdncwBw3zPIwte9XdxKJSvjUvNE&brid=YWdncwFFOgMypmyoIFEHrh5vO4mc" class="project-btn" target="_blank" rel="noopener" aria-label="View First Portfolio project">→</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: Currency Converter -->
+            <div class="col-lg-4 col-md-6 col-12 d-flex reveal reveal-d2">
+                <div class="project-card w-100" id="card2">
+                    <div class="project-img-wrap">
+                        <img src="images/Screenshot 2026-06-20 161925 (1).png"
+                             alt="Currency Converter"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="img-placeholder" style="display:none;">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M12 6v2m0 8v2M9 9h1a2 2 0 010 4h-1m4 0h1a2 2 0 000-4h-1"/>
+                            </svg>
+                            Currency Converter
+                        </div>
+                        <span class="project-tag">JavaScript · API</span>
+                    </div>
+                    <div class="project-content">
+                        <h5>Currency Converter</h5>
+                        <p>Real-time currency exchange application powered by live API data.</p>
+                        <div class="project-footer">
+                            <div class="project-stack">
+                                <span>JS</span>
+                                <span>API</span>
+                                <span>CSS</span>
+                            </div>
+                            <a href="https://livecurrencies.netlify.app/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQPOTM2NjE5NzQzMzkyNDU5AAGnX_u_InPeIswFsLkMzuFNCIqQNNfWj0nQgsimv2vSjP87rn__7giJMPSx4iI_aem_YWdncwBw3zPIwte9XdxKJSvjUvNE&brid=YWdncwFFOgMypmyoIFEHrh5vO4mc" class="project-btn" target="_blank" rel="noopener" aria-label="View Currency Converter project">→</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3: Weather App -->
+            <div class="col-lg-4 col-md-6 col-12 d-flex reveal reveal-d3">
+                <div class="project-card w-100" id="card3">
+                    <div class="project-img-wrap">
+                        <img src="/images/062129ed-3b73-4985-8d36-ed6dceff846e.png"
+                             alt="Weather API App"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="img-placeholder" style="display:none;">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M18 10h-1.26A8 8 0 109 20h9a5 5 0 000-10z"/>
+                            </svg>
+                            Weather API App
+                        </div>
+                        <span class="project-tag">API Integration</span>
+                    </div>
+                    <div class="project-content">
+                        <h5>Weather API App</h5>
+                        <p>Live weather updates fetched from a public API with clean UI display.</p>
+                        <div class="project-footer">
+                            <div class="project-stack">
+                                <span>JS</span>
+                                <span>API</span>
+                                <span>HTML</span>
+                            </div>
+                            <a href="https://climatedatadive.tiiny.site/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQPOTM2NjE5NzQzMzkyNDU5AAGnSPV43T_UdbQ53T2UE5AdoiaPp4itEIXbK9ACLynyArlqtmcYeAWfsyRlajw_aem_YWdncwCJx9iiSAFT_xuhrYl9D1Hd&brid=YWdncwFWtKk0rA1CtPMXc_K762HH" class="project-btn" target="_blank" rel="noopener" aria-label="View Weather API App project">→</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4: Coffee Shop -->
+            <div class="col-lg-4 col-md-6 col-12 d-flex reveal reveal-d1">
+                <div class="project-card w-100" id="card4">
+                    <div class="project-img-wrap">
+                        <img src="/images/1e9780151717459.6310c39d66acf.webp"
+                             alt="Coffee Shop Website"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="img-placeholder" style="display:none;">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/>
+                                <line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/>
+                            </svg>
+                            Coffee Shop Website
+                        </div>
+                        <span class="project-tag">Web Dev</span>
+                    </div>
+                    <div class="project-content">
+                        <h5>Coffee Shop Website</h5>
+                        <p>Responsive coffee store landing page with modern layout and design.</p>
+                        <div class="project-footer">
+                            <div class="project-stack">
+                                <span>HTML</span>
+                                <span>CSS</span>
+                                <span>Bootstrap</span>
+                            </div>
+                            <a href="#" class="project-btn" aria-label="View project">→</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 5: Tic Tac Toe -->
+            <div class="col-lg-4 col-md-6 col-12 d-flex reveal reveal-d2">
+                <div class="project-card w-100" id="card5">
+                    <div class="project-img-wrap">
+                        <img src="/images/tictac.jpg"
+                             alt="Tic Tac Toe"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="img-placeholder" style="display:none;">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M19 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2z"/>
+                                <path d="M12 8v8M8 12h8"/>
+                            </svg>
+                            Tic Tac Toe
+                        </div>
+                        <span class="project-tag">Game</span>
+                    </div>
+                    <div class="project-content">
+                        <h5>Tic Tac Toe</h5>
+                        <p>A modern, responsive Tic Tac Toe game with an intuitive interface, real-time turn tracking, and automated win detection.</p>
+                        <div class="project-footer">
+                            <div class="project-stack">
+                                <span>HTML5</span>
+                                <span>Bootstrap</span>
+                                <span>JavaScript</span>
+                            </div>
+                            <a href="https://nightblade.tiiny.site/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQPOTM2NjE5NzQzMzkyNDU5AAGnOLIwyo14FqjkvDgpyLLwhoxVFixLYrGh_AN4YQ9GRG1Vz_ZlprhOENxN_Xk_aem_YWdncwC2WvaWUeF_DdMMlJ71mH6e&brid=YWdncwEic80TNtfbMUAozRzFJybg" class="project-btn" target="_blank" rel="noopener" aria-label="View Tic Tac Toe project">→</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 6: Online Auction -->
+            <div class="col-lg-4 col-md-6 col-12 d-flex reveal reveal-d3">
+                <div class="project-card w-100" id="card6">
+                    <div class="project-img-wrap">
+                        <img src="images/aotion.png"
+                             alt="Online Auction"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="img-placeholder" style="display:none;">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M12 6v2m0 8v2M9 9h1a2 2 0 010 4h-1m4 0h1a2 2 0 000-4h-1"/>
+                            </svg>
+                            Online Auction
+                        </div>
+                        <span class="project-tag">Live Bidding</span>
+                    </div>
+                    <div class="project-content">
+                        <h5>Online Auction</h5>
+                        <p>E-commerce live bidding platform.</p>
+                        <div class="project-footer">
+                            <div class="project-stack">
+                                <span>ASP.NET</span>
+                                <span>Entity Framework</span>
+                            </div>
+                            <a href="https://github.com/elfo-innovations/online-auction" class="project-btn" aria-label="View project">→</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            
+
+            <!-- Card 8: Care Hospital Store -->
+            <div class="col-lg-4 col-md-6 col-12 d-flex reveal reveal-d2">
+                <div class="project-card w-100" id="card8">
+                    <div class="project-img-wrap">
+                        <img src="/images/videoframe_6006.png"
+                             alt="Care Hospital E-Commerce"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="img-placeholder" style="display:none;">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M19 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2z"/>
+                                <path d="M12 8v8M8 12h8"/>
+                            </svg>
+                            Care E-Commerce
+                        </div>
+                        <span class="project-tag">E-Commerce</span>
+                    </div>
+                    <div class="project-content">
+                        <h5>Care — Hospital Store</h5>
+                        <p>Frontend implementation for a client e-commerce project, built with PHP, Laravel, and JavaScript.</p>
+                        <div class="project-footer">
+                            <div class="project-stack">
+                                <span>PHP</span>
+                                <span>Laravel</span>
+                                <span>JavaScript</span>
+                            </div>
+                            <a href="https://www.linkedin.com/posts/shehriyal-aziz_laravel-healthcaretech-webdevelopment-ugcPost-7422567365818875904-8Thp/" class="project-btn" target="_blank" rel="noopener" aria-label="View Care Hospital Store project">→</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<footer>
+    <center>&copy; 2026 <strong>made by Arisha Shahid</strong> &mdash; All rights reserved.</center>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script>
+    // ===== THEME TOGGLE =====
+    (function () {
+        const root = document.documentElement;
+        const toggleBtn = document.getElementById('themeToggle');
+        const stored = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const initial = stored || (prefersDark ? 'dark' : 'light');
+
+        root.setAttribute('data-theme', initial);
+
+        toggleBtn.addEventListener('click', () => {
+            const current = root.getAttribute('data-theme');
+            const next = current === 'dark' ? 'light' : 'dark';
+            root.setAttribute('data-theme', next);
+            localStorage.setItem('theme', next);
+        });
+    })();
+
+    // ===== REVEAL ON SCROLL =====
+    const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+            if (e.isIntersecting) {
+                e.target.classList.add('visible');
+                io.unobserve(e.target);
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // ===== 3D TILT ON CARDS =====
+    const cards = document.querySelectorAll(".project-card");
+    const isTouchDevice = window.matchMedia("(hover: none)").matches;
+
+    if (!isTouchDevice) {
+        cards.forEach(card => {
+            card.addEventListener("mousemove", (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const rotateY = ((x / rect.width) - 0.5) * 24;
+                const rotateX = ((y / rect.height) - 0.5) * -24;
+                card.style.transform =
+                    `perspective(1200px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.05)`;
+            });
+
+            card.addEventListener("mouseleave", () => {
+                card.style.transform = "perspective(1200px) rotateX(0deg) rotateY(0deg) scale(1)";
+            });
+        });
+    }
+</script>
+</body>
+</html>

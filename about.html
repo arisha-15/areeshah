@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio</title>
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        /* =====================================================
+           THEME VARIABLES
+        ===================================================== */
+
+        :root {
+            --bg: #cac8c8;
+            --dark: #272626;
+            --mid: #444;
+            --muted: #666;
+            --light: #918888;
+            --text-color: #000;
+
+            --tag-bg: #222;
+            --tag-color: #555050;
+
+            --card-border: rgba(0, 0, 0, 0.1);
+            --card-shadow: rgba(0, 0, 0, 0.08);
+
+            --footer-bg: #444;
+            --footer-text: #f4f4f4;
+
+            color-scheme: light;
+        }
+
+        /* =====================================================
+           DARK THEME
+        ===================================================== */
+
+        [data-theme="dark"] {
+            --bg: #12141a;
+
+            /* Main headings */
+            --dark: #857e7e;
+
+            /* Secondary text */
+            --mid: #8a8b8f;
+
+            /* Paragraph text */
+            --muted: #b8bac4;
+
+            --light: #1c1f26;
+
+            --tag-bg: #0b0c10;
+            --tag-color: #857b7b;
+
+            --card-border: rgba(255, 255, 255, 0.14);
+            --card-shadow: rgba(0, 0, 0, 0.5);
+
+            --footer-bg: #0b0c10;
+            --footer-text: #c5c6ce;
+
+            color-scheme: dark;
+        }
+
+        /* =====================================================
+           GLOBAL
+        ===================================================== */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--bg);
+            margin: 0;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            transition:
+                background-color .35s ease,
+                color .35s ease;
+        }
+
+        /* =====================================================
+           NAVBAR
+        ===================================================== */
+
+        .navbar-custom {
+            background: var(--bg);
+            border-bottom: 1px solid var(--card-border);
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(8px);
+
+            transition:
+                background-color .35s ease,
+                border-color .35s ease;
+        }
+
+        .navbar-custom .navbar-brand {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--dark);
+            letter-spacing: -.02em;
+            text-decoration: none;
+        }
+
+        .navbar-custom .navbar-brand span {
+            color: var(--mid);
+            font-weight: 400;
+        }
+
+        .navbar-custom .nav-link {
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: var(--mid) !important;
+            padding: 1.4rem 1rem !important;
+            position: relative;
+            transition: color .25s;
+        }
+
+        .navbar-custom .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 1rem;
+            right: 1rem;
+            height: 2px;
+            background: var(--dark);
+
+            transform: scaleX(0);
+            transition: transform .25s;
+        }
+
+        .navbar-custom .nav-link:hover,
+        .navbar-custom .nav-link.active {
+            color: var(--dark) !important;
+        }
+
+        .navbar-custom .nav-link:hover::after,
+        .navbar-custom .nav-link.active::after {
+            transform: scaleX(1);
+        }
+
+        .navbar-custom .navbar-toggler {
+            border: 1.5px solid var(--mid);
+            border-radius: 4px;
+            padding: 5px 9px;
+        }
+
+        .navbar-custom .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(34,34,34,0.85)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+
+        /* Dark theme mobile hamburger */
+        [data-theme="dark"] .navbar-custom .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255,255,255,0.9)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+
+        /* CTA */
+        .nav-cta {
+            background: var(--dark);
+            color: var(--bg) !important;
+            padding: .45rem 1.1rem !important;
+            border-radius: 2px;
+            margin-left: .5rem;
+            font-size: .78rem !important;
+
+            transition:
+                background .25s,
+                transform .2s !important;
+        }
+
+        .nav-cta:hover {
+            background: var(--mid) !important;
+            transform: translateY(-2px);
+        }
+
+        .nav-cta::after {
+            display: none !important;
+        }
+
+        /* =====================================================
+           THEME TOGGLE
+        ===================================================== */
+
+        .theme-toggle {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1.5px solid var(--mid);
+            background: transparent;
+            color: var(--dark);
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 15px;
+            cursor: pointer;
+            margin-left: .6rem;
+
+            transition:
+                transform .3s ease,
+                background .3s ease,
+                border-color .3s ease;
+        }
+
+        .theme-toggle:hover {
+            transform: translateY(-2px) rotate(15deg);
+            border-color: var(--dark);
+        }
+
+        .theme-toggle .fa-moon {
+            display: none;
+        }
+
+        [data-theme="dark"] .theme-toggle .fa-sun {
+            display: none;
+        }
+
+        [data-theme="dark"] .theme-toggle .fa-moon {
+            display: inline-block;
+        }
+
+        /* =====================================================
+           ABOUT SECTION
+        ===================================================== */
+
+        .intro-section {
+            background: var(--bg);
+            padding: 80px 0;
+            position: relative;
+            overflow: hidden;
+
+            transition: background-color .35s ease;
+        }
+
+        .intro-section::before {
+            content: '';
+            position: absolute;
+
+            top: -120px;
+            right: -120px;
+
+            width: 420px;
+            height: 420px;
+
+            border-radius: 50%;
+            border: 40px solid var(--card-border);
+
+            pointer-events: none;
+        }
+
+        /* Section eyebrow */
+
+        .section-eyebrow {
+            font-size: 11px;
+            letter-spacing: .18em;
+            color: var(--muted);
+            font-weight: 700;
+            text-transform: uppercase;
+
+            display: flex;
+            align-items: center;
+
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .section-eyebrow::before {
+            content: '';
+
+            display: inline-block;
+
+            width: 28px;
+            height: 2px;
+
+            background: var(--muted);
+
+            flex-shrink: 0;
+        }
+
+        /* Main About heading */
+
+        .intro-section h2 {
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            font-weight: 800;
+            color: var(--dark);
+
+            line-height: 1.1;
+            letter-spacing: -.03em;
+
+            margin-bottom: 24px;
+        }
+
+        /* Developer title */
+
+        .intro-section h6 {
+            color: var(--dark);
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        /* About paragraphs */
+
+        .intro-section p {
+            color: var(--muted);
+
+            font-size: 0.97rem;
+            line-height: 1.8;
+
+            margin-bottom: 16px;
+
+            max-width: 560px;
+
+            transition: color .35s ease;
+        }
+
+        /* Dark mode About text */
+        [data-theme="dark"] .intro-section p {
+            color: #c7c9d2;
+        }
+
+        [data-theme="dark"] .intro-section h2,
+        [data-theme="dark"] .intro-section h6 {
+            color: #ffffff;
+        }
+
+        /* =====================================================
+           SKILL TAGS
+        ===================================================== */
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+
+            gap: 8px;
+            margin-top: 24px;
+        }
+
+        .skill-tag {
+            background: var(--tag-bg);
+            color: var(--tag-color);
+
+            padding: 6px 16px;
+
+            border-radius: 2px;
+
+            font-size: 11px;
+            font-weight: 700;
+
+            letter-spacing: .06em;
+            text-transform: uppercase;
+
+            transition:
+                transform .25s,
+                box-shadow .25s,
+                background .3s,
+                color .3s;
+
+            cursor: default;
+        }
+
+        .skill-tag:hover {
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 8px 18px var(--card-shadow);
+        }
+
+        /* =====================================================
+           BUTTON
+        ===================================================== */
+
+        .btn-custom {
+            background: var(--dark);
+            color: var(--bg);
+
+            padding: 13px 32px;
+
+            border-radius: 2px;
+
+            font-size: .8rem;
+            font-weight: 700;
+
+            letter-spacing: .1em;
+            text-transform: uppercase;
+
+            text-decoration: none;
+
+            display: inline-flex;
+            align-items: center;
+
+            gap: 8px;
+
+            transition:
+                background .25s,
+                transform .25s,
+                box-shadow .25s,
+                color .25s;
+
+            border: 2px solid var(--dark);
+        }
+
+        .btn-custom:hover {
+            background: transparent;
+            color: var(--dark);
+
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 10px 24px var(--card-shadow);
+        }
+
+        /* =====================================================
+           PROFILE IMAGE / CARD
+        ===================================================== */
+
+        .profile-wrapper {
+            position: relative;
+
+            display: flex;
+            justify-content: center;
+        }
+
+        .profile-card {
+            background: var(--dark);
+
+            width: 280px;
+            height: 340px;
+
+            border-radius: 4px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            position: relative;
+            overflow: hidden;
+
+            transition: background .3s;
+        }
+
+        .profile-card .placeholder-avatar {
+            font-size: 7rem;
+            color: var(--bg);
+            opacity: .15;
+        }
+
+        .profile-card-label {
+            position: absolute;
+
+            bottom: 0;
+            left: 0;
+            right: 0;
+
+            background: rgba(255, 255, 255, 0.06);
+
+            backdrop-filter: blur(4px);
+
+            padding: 16px 20px;
+
+            color: var(--bg);
+        }
+
+        .profile-card-label strong {
+            display: block;
+            font-size: .92rem;
+        }
+
+        .profile-card-label span {
+            font-size: .75rem;
+
+            color: var(--bg);
+
+            opacity: .6;
+
+            letter-spacing: .05em;
+        }
+
+        /* =====================================================
+           PROFILE ACCENT
+        ===================================================== */
+
+        .profile-accent {
+            position: absolute;
+
+            top: 20px;
+            right: -16px;
+
+            width: 280px;
+            height: 340px;
+
+            border: 2px solid var(--card-border);
+
+            border-radius: 4px;
+
+            pointer-events: none;
+        }
+
+        /* =====================================================
+           STAT BADGES
+        ===================================================== */
+
+        .stat-badge {
+            position: absolute;
+
+            background: var(--bg);
+
+            border: 1.5px solid var(--card-border);
+
+            padding: 10px 16px;
+
+            border-radius: 4px;
+
+            box-shadow:
+                0 4px 16px var(--card-shadow);
+
+            text-align: center;
+        }
+
+        .stat-badge strong {
+            display: block;
+
+            font-size: 1.3rem;
+            font-weight: 800;
+
+            color: var(--dark);
+
+            line-height: 1;
+        }
+
+        .stat-badge span {
+            font-size: .68rem;
+
+            color: var(--muted);
+
+            font-weight: 600;
+
+            letter-spacing: .06em;
+            text-transform: uppercase;
+        }
+
+        .stat-badge.top-left {
+            top: -18px;
+            left: -28px;
+        }
+
+        .stat-badge.bottom-right {
+            bottom: 48px;
+            right: -32px;
+        }
+
+        /* =====================================================
+           REVEAL ANIMATION
+        ===================================================== */
+
+        .reveal {
+            opacity: 0;
+
+            transform: translateY(40px);
+
+            transition:
+                opacity .8s ease,
+                transform .8s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+
+            transform: translateY(0);
+        }
+
+        .reveal-delay {
+            transition-delay: .15s;
+        }
+
+        /* =====================================================
+           FOOTER
+        ===================================================== */
+
+        footer {
+            background-color: var(--footer-bg);
+
+            padding: 20px 0;
+
+            text-align: center;
+
+            color: var(--footer-text);
+
+            font-size: .9rem;
+
+            border-top: 1px solid var(--card-border);
+
+            transition:
+                background-color .35s ease,
+                color .35s ease;
+        }
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media (max-width: 991px) {
+
+            .intro-section {
+                padding: 60px 0;
+            }
+
+            .profile-wrapper {
+                margin-top: 52px;
+            }
+
+            .intro-section p {
+                max-width: 100%;
+            }
+
+            /* Mobile navbar */
+
+            .navbar-custom .nav-link {
+                padding: .7rem 0 !important;
+
+                border-bottom:
+                    1px solid var(--card-border);
+            }
+
+            .navbar-custom .nav-link::after {
+                display: none;
+            }
+
+            .nav-cta {
+                margin-left: 0 !important;
+
+                display: inline-block;
+
+                margin-top: 8px;
+            }
+
+            .theme-toggle {
+                margin-left: 0;
+                margin-top: 10px;
+            }
+        }
+
+        @media (max-width: 575px) {
+
+            .intro-section {
+                padding: 48px 0 56px;
+            }
+
+            .profile-card {
+                width: 240px;
+                height: 290px;
+            }
+
+            .profile-accent {
+                width: 240px;
+                height: 290px;
+
+                right: -12px;
+            }
+
+            .stat-badge.top-left {
+                left: -12px;
+            }
+
+            .stat-badge.bottom-right {
+                right: -12px;
+            }
+
+            .skill-tag {
+                font-size: 10px;
+                padding: 5px 13px;
+            }
+
+            .btn-custom {
+                padding: 11px 26px;
+                font-size: .75rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<nav class="navbar navbar-custom navbar-expand-lg">
+
+    <div class="container">
+
+        <a class="navbar-brand" href="#">
+            Ari.<span>shshaihd</span>
+        </a>
+
+        <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navMenu"
+            aria-controls="navMenu"
+            aria-expanded="false"
+            aria-label="Toggle navigation">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <div class="collapse navbar-collapse" id="navMenu">
+
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="index.html">
+                        Home
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="education.html">
+                        Education
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="projects.html">
+                        Projects
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="contact.html">
+                        Contact
+                    </a>
+                </li>
+
+                <li class="nav-item">
+
+                    <button
+                        id="themeToggle"
+                        class="theme-toggle"
+                        type="button"
+                        aria-label="Toggle dark mode">
+
+                        <i class="fas fa-sun"></i>
+                        <i class="fas fa-moon"></i>
+
+                    </button>
+
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<!-- =====================================================
+     ABOUT SECTION
+===================================================== -->
+
+<section id="about" class="intro-section">
+
+    <div class="container">
+
+        <div class="row align-items-center g-5">
+
+            <!-- =================================================
+                 LEFT SIDE - ABOUT TEXT
+            ================================================= -->
+
+            <div class="col-lg-7 reveal">
+
+                <span
+                    class="section-eyebrow"
+                    style="font-size: 24px;">
+
+                    INTRODUCTION
+
+                </span>
+
+                <h2>
+                    About Me
+                </h2>
+
+                <h6 style="font-size: 18px;">
+                    Full Stack Developer | Web Designer
+                </h6>
+
+
+                <!-- About Paragraph 1 -->
+
+                <p style="font-size: 16px;">
+                    I am a passionate Full Stack Developer with hands-on
+                    experience in HTML, CSS, JavaScript, Bootstrap, ASP.NET,
+                    and SQL Server. I am currently enhancing my technical
+                    skills through professional training at Aptech, where
+                    I have gained practical knowledge in web development,
+                    database management, API integration, and modern
+                    software development.
+                    I am also associated with Elfo Innovations, where I work
+                    on building modern digital solutions, websites, and
+                    software applications. Through my work with Elfo
+                    Innovations, I continue to strengthen my experience in
+                    full-stack development, responsive web design, UI/UX
+                    implementation, and scalable web solutions
+                    I enjoy building responsive, user-friendly, and
+                    SEO-friendly websites and applications, with a strong
+                    focus on clean design, efficient functionality,
+                    performance, and usability. I am continuously learning
+                    new technologies and improving my problem-solving skills
+                    to create modern, reliable, and high-quality digital
+                    solutions for businesses and users.
+                </p>
+
+
+                <!-- =================================================
+                     SKILLS
+                ================================================= -->
+
+                <div
+                    class="skill-tags"
+                    style="font-size: 10px;">
+
+                    <span class="skill-tag">
+                        HTML5
+                    </span>
+
+                    <span class="skill-tag">
+                        CSS3
+                    </span>
+
+                    <span class="skill-tag">
+                        JavaScript
+                    </span>
+
+                    <span class="skill-tag">
+                        Bootstrap
+                    </span>
+
+                    <span class="skill-tag">
+                        ASP.NET
+                    </span>
+
+                    <span class="skill-tag">
+                        SQL Server
+                    </span>
+
+                    <span class="skill-tag">
+                        React JS
+                    </span>
+
+                    <span class="skill-tag">
+                        Figma
+                    </span>
+
+                    <span class="skill-tag">
+                        UI Design
+                    </span>
+
+                    <span class="skill-tag">
+                        API Integration
+                    </span>
+
+                </div>
+
+
+                <!-- =================================================
+                     RESUME BUTTON
+                ================================================= -->
+
+                <a
+                    href="images/cv.jpg"
+                    class="btn-custom mt-4">
+
+                    <i
+                        class="fas fa-file-alt"
+                        style="font-size:.8rem;">
+                    </i>
+
+                    Download Resume
+
+                </a>
+
+            </div>
+
+
+            <!-- =================================================
+                 RIGHT SIDE - PROFILE CARD
+            ================================================= -->
+
+            <div class="col-lg-5 reveal reveal-delay">
+
+                <div class="profile-wrapper">
+
+                    <!-- Accent Border -->
+
+                    <div class="profile-accent"></div>
+
+
+                    <!-- Profile Card -->
+
+                    <div class="profile-card">
+
+                        <i
+                            class="fas fa-user placeholder-avatar">
+                        </i>
+
+
+                        <div class="profile-card-label">
+
+                            <strong>
+                                Full Stack Developer
+                            </strong>
+
+                            <span>
+                                Aptech Learning · Karachi
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- =================================================
+                         FLOATING STAT - PROJECTS
+                    ================================================= -->
+
+                    <div class="stat-badge top-left">
+
+                        <strong>
+                            9+
+                        </strong>
+
+                        <span>
+                            Projects
+                        </span>
+
+                    </div>
+
+
+                    <!-- =================================================
+                         FLOATING STAT - LEARNING
+                    ================================================= -->
+
+                    <div class="stat-badge bottom-right">
+
+                        <strong>
+                            1+
+                        </strong>
+
+                        <span>
+                            Yrs Learning
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer>
+
+    <center style="font-size: 15px;">
+
+        &copy; 2026
+
+        <strong>
+            made by Arisha Shahid
+        </strong>
+
+        &mdash;
+
+        All rights reserved.
+
+    </center>
+
+</footer>
+
+
+<!-- =====================================================
+     BOOTSTRAP JS
+===================================================== -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+
+
+<script>
+
+    /* =====================================================
+       DARK / LIGHT THEME
+    ===================================================== */
+
+    (function () {
+
+        const root =
+            document.documentElement;
+
+        const toggleBtn =
+            document.getElementById('themeToggle');
+
+        const STORAGE_KEY =
+            'portfolio-theme';
+
+
+        /* Apply Theme */
+
+        function applyTheme(theme) {
+
+            if (theme === 'dark') {
+
+                root.setAttribute(
+                    'data-theme',
+                    'dark'
+                );
+
+            } else {
+
+                root.removeAttribute(
+                    'data-theme'
+                );
+
+            }
+
+        }
+
+
+        /* Get Saved Theme */
+
+        function getSavedTheme() {
+
+            try {
+
+                return localStorage.getItem(
+                    STORAGE_KEY
+                );
+
+            } catch (e) {
+
+                return null;
+
+            }
+
+        }
+
+
+        /* Save Theme */
+
+        function saveTheme(theme) {
+
+            try {
+
+                localStorage.setItem(
+                    STORAGE_KEY,
+                    theme
+                );
+
+            } catch (e) {
+
+                /* Ignore storage errors */
+
+            }
+
+        }
+
+
+        /* Detect Theme */
+
+        const saved =
+            getSavedTheme();
+
+        const prefersDark =
+            window.matchMedia &&
+            window.matchMedia(
+                '(prefers-color-scheme: dark)'
+            ).matches;
+
+
+        applyTheme(
+            saved ||
+            (prefersDark ? 'dark' : 'light')
+        );
+
+
+        /* Toggle Button */
+
+        if (toggleBtn) {
+
+            toggleBtn.addEventListener(
+                'click',
+                function () {
+
+                    const isDark =
+                        root.getAttribute(
+                            'data-theme'
+                        ) === 'dark';
+
+
+                    const next =
+                        isDark
+                            ? 'light'
+                            : 'dark';
+
+
+                    applyTheme(next);
+
+                    saveTheme(next);
+
+                }
+            );
+
+        }
+
+    })();
+
+
+    /* =====================================================
+       SCROLL REVEAL ANIMATION
+    ===================================================== */
+
+    const io =
+        new IntersectionObserver(
+            (entries) => {
+
+                entries.forEach(
+                    (entry) => {
+
+                        if (
+                            entry.isIntersecting
+                        ) {
+
+                            entry.target.classList.add(
+                                'visible'
+                            );
+
+                            io.unobserve(
+                                entry.target
+                            );
+
+                        }
+
+                    }
+                );
+
+            },
+            {
+                threshold: 0.12
+            }
+        );
+
+
+    document
+        .querySelectorAll('.reveal')
+        .forEach(
+            (el) => io.observe(el)
+        );
+
+
+    /* =====================================================
+       NAVBAR ACTIVE LINK ON SCROLL
+    ===================================================== */
+
+    const sections =
+        document.querySelectorAll(
+            'section[id]'
+        );
+
+    const navLinks =
+        document.querySelectorAll(
+            '.navbar-custom .nav-link:not(.nav-cta)'
+        );
+
+
+    const sectionObserver =
+        new IntersectionObserver(
+            (entries) => {
+
+                entries.forEach(
+                    (entry) => {
+
+                        if (
+                            entry.isIntersecting
+                        ) {
+
+                            navLinks.forEach(
+                                (link) => {
+
+                                    link.classList.toggle(
+                                        'active',
+                                        link.getAttribute(
+                                            'href'
+                                        ) ===
+                                        '#' +
+                                        entry.target.id
+                                    );
+
+                                }
+                            );
+
+                        }
+
+                    }
+                );
+
+            },
+            {
+                threshold: 0.5
+            }
+        );
+
+
+    sections.forEach(
+        (section) => {
+
+            sectionObserver.observe(
+                section
+            );
+
+        }
+    );
+
+</script>
+
+</body>
+</html>
